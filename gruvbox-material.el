@@ -567,6 +567,14 @@ Use the palette for BACKGROUND (`dark' or `light') and CONTRAST
      `(scala-font-lock:var-keyword-face  ((,class (:inherit font-lock-keyword-face))))
      `(scala-font-lock:var-face          ((,class (:inherit font-lock-variable-name-face))))
 
+     ;; ── Rust (rust-mode) ─────────────────────────────────────────────────────
+     ;; Each face inherits the face that rust-ts-mode uses for the same code.
+     `(rust-unsafe                       ((,class (:inherit font-lock-keyword-face))))
+     `(rust-question-mark                ((,class (:inherit font-lock-operator-face))))
+     `(rust-ampersand-face               ((,class (:inherit font-lock-operator-face))))
+     `(rust-builtin-formatting-macro     ((,class (:inherit font-lock-builtin-face))))
+     `(rust-string-interpolation         ((,class (:inherit font-lock-string-face))))
+
      ;; ── treesit-fold ─────────────────────────────────────────────────────────
      `(treesit-fold-replacement-face     ((,class (:foreground ,grey1 :background ,bg3))))
 

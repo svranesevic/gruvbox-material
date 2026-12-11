@@ -159,7 +159,12 @@
     (scala-font-lock:implicit-face     . font-lock-keyword-face)
     (scala-font-lock:lazy-face         . font-lock-keyword-face)
     (scala-font-lock:var-keyword-face  . font-lock-keyword-face)
-    (scala-font-lock:var-face          . font-lock-variable-name-face))
+    (scala-font-lock:var-face          . font-lock-variable-name-face)
+    (rust-unsafe                       . font-lock-keyword-face)
+    (rust-question-mark                . font-lock-operator-face)
+    (rust-ampersand-face               . font-lock-operator-face)
+    (rust-builtin-formatting-macro     . font-lock-builtin-face)
+    (rust-string-interpolation         . font-lock-string-face))
   "Each face of a non-tree-sitter mode with the face that it inherits.
 The inherited face is the face that the tree-sitter mode uses for
 the same code.")
