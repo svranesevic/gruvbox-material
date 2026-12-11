@@ -124,7 +124,9 @@ languages, the two modes show the same code in the same colors:
 A theme can only change colors. It cannot highlight code that a major mode does
 not mark. For example, `scala-mode` does not mark function calls, operators and
 field access, but `scala-ts-mode` does. Thus these items have the default color
-in `scala-mode`.
+in `scala-mode`. Also, `scala-mode` gives each capitalized identifier, for
+example a type or an object, the same face as numbers and `true`. Thus a theme
+cannot show these identifiers in the type color in `scala-mode`.
 
 ## Development
 
