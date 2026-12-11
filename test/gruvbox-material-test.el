@@ -149,6 +149,31 @@
             (should (eq (car custom-enabled-themes) 'gruvbox-material-dark-medium)))
         (customize-set-variable 'gruvbox-material-saturation old)))))
 
+(defconst gruvbox-material-test--inherited-faces
+  '((scala-font-lock:private-face      . font-lock-keyword-face)
+    (scala-font-lock:protected-face    . font-lock-keyword-face)
+    (scala-font-lock:override-face     . font-lock-keyword-face)
+    (scala-font-lock:sealed-face       . font-lock-keyword-face)
+    (scala-font-lock:abstract-face     . font-lock-keyword-face)
+    (scala-font-lock:final-face        . font-lock-keyword-face)
+    (scala-font-lock:implicit-face     . font-lock-keyword-face)
+    (scala-font-lock:lazy-face         . font-lock-keyword-face)
+    (scala-font-lock:var-keyword-face  . font-lock-keyword-face)
+    (scala-font-lock:var-face          . font-lock-variable-name-face))
+  "Each face of a non-tree-sitter mode with the face that it inherits.
+The inherited face is the face that the tree-sitter mode uses for
+the same code.")
+
+(ert-deftest gruvbox-material-test-non-ts-faces-inherit ()
+  "Each face of a non-tree-sitter mode inherits the tree-sitter face."
+  (gruvbox-material-test--with-clean-themes
+    (pcase-dolist (`(,theme ,_ ,_) gruvbox-material-test--themes)
+      (load-theme theme t)
+      (pcase-dolist (`(,face . ,parent) gruvbox-material-test--inherited-faces)
+        (should (equal (list face (gruvbox-material-test--face-attr
+                                   theme face :inherit))
+                       (list face parent)))))))
+
 (provide 'gruvbox-material-test)
 
 ;;; gruvbox-material-test.el ends here

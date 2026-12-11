@@ -554,6 +554,19 @@ Use the palette for BACKGROUND (`dark' or `light') and CONTRAST
      `(font-lock-property-use-face       ((,class (:foreground ,blue))))
      `(font-lock-reference-face          ((,class (:foreground ,aqua))))
 
+     ;; ── Scala (scala-mode) ───────────────────────────────────────────────────
+     ;; Each face inherits the face that scala-ts-mode uses for the same code.
+     `(scala-font-lock:private-face      ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:protected-face    ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:override-face     ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:sealed-face       ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:abstract-face     ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:final-face        ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:implicit-face     ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:lazy-face         ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:var-keyword-face  ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:var-face          ((,class (:inherit font-lock-variable-name-face))))
+
      ;; ── treesit-fold ─────────────────────────────────────────────────────────
      `(treesit-fold-replacement-face     ((,class (:foreground ,grey1 :background ,bg3))))
 

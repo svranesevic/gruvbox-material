@@ -105,9 +105,21 @@ avy, cider, company, consult, corfu, diff-hl, diredfl, doom-modeline,
 eldoc-box, elfeed, embark, flycheck, flycheck-inline, flycheck-posframe, forge,
 git-gutter, git-gutter-fringe, git-timemachine, helpful, hl-todo, hydra, ivy,
 lsp-mode, lsp-ui, magit, marginalia, markdown-mode, neotree, notmuch,
-orderless, org-roam, paren-face, posframe, pulsar, rainbow-delimiters, slime,
-sly, transient, treemacs, treesit-fold, vertico, vertico-posframe, vterm,
-which-key, which-key-posframe.
+orderless, org-roam, paren-face, posframe, pulsar, rainbow-delimiters,
+scala-mode, slime, sly, transient, treemacs, treesit-fold, vertico,
+vertico-posframe, vterm, which-key, which-key-posframe.
+
+### Tree-sitter modes and older modes
+
+Some languages have a tree-sitter major mode and an older major mode. For these
+languages, the two modes show the same code in the same colors:
+
+- Scala: `scala-mode` uses the colors of `scala-ts-mode`.
+
+A theme can only change colors. It cannot highlight code that a major mode does
+not mark. For example, `scala-mode` does not mark function calls, operators and
+field access, but `scala-ts-mode` does. Thus these items have the default color
+in `scala-mode`.
 
 ## Development
 
