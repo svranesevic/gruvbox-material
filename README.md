@@ -95,6 +95,7 @@ The themes set faces for these built-in features:
 - Completions, completion preview
 - Dired, ibuffer, Info, Help
 - Org, Org Agenda
+- Markdown tree-sitter mode (`markdown-ts-mode`)
 - Eshell, comint, ANSI colors
 - Calendar, Message, Gnus, EWW and shr
 - Package menu, Customize and widgets
@@ -117,6 +118,8 @@ languages, the two modes show the same code in the same colors:
 - Scala: `scala-mode` uses the colors of `scala-ts-mode`.
 - Rust: `rust-mode` uses the colors of `rust-ts-mode`. This applies also to
   `rustic`, because it uses `rust-mode`.
+- Markdown: `markdown-ts-mode` uses the colors of `markdown-mode`. You do not
+  have to install `markdown-mode` for this.
 
 A theme can only change colors. It cannot highlight code that a major mode does
 not mark. For example, `scala-mode` does not mark function calls, operators and

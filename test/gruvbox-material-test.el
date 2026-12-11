@@ -179,6 +179,50 @@ the same code.")
                                    theme face :inherit))
                        (list face parent)))))))
 
+(defconst gruvbox-material-test--markdown-ts-faces
+  '((markdown-ts-heading-1           . markdown-header-face-1)
+    (markdown-ts-heading-2           . markdown-header-face-2)
+    (markdown-ts-heading-3           . markdown-header-face-3)
+    (markdown-ts-heading-4           . markdown-header-face-4)
+    (markdown-ts-heading-5           . markdown-header-face-5)
+    (markdown-ts-heading-6           . markdown-header-face-6)
+    (markdown-ts-emphasis            . markdown-italic-face)
+    (markdown-ts-bold                . markdown-bold-face)
+    (markdown-ts-strikethrough       . markdown-strike-through-face)
+    (markdown-ts-block-quote         . markdown-blockquote-face)
+    (markdown-ts-link                . markdown-link-face)
+    (markdown-ts-link-destination    . markdown-url-face)
+    (markdown-ts-code-span           . markdown-inline-code-face)
+    (markdown-ts-code-block          . markdown-pre-face)
+    (markdown-ts-indented-code-block . markdown-pre-face)
+    (markdown-ts-html-tag            . markdown-html-tag-name-face)
+    (markdown-ts-html-block          . markdown-html-tag-name-face)
+    (markdown-ts-thematic-break      . markdown-hr-face)
+    (markdown-ts-table               . markdown-table-face)
+    (markdown-ts-language-keyword    . markdown-language-keyword-face)
+    (markdown-ts-list-marker         . markdown-list-face)
+    (markdown-ts-latex               . markdown-math-face))
+  "Each `markdown-ts-mode' face with the `markdown-mode' face that it copies.")
+
+(defun gruvbox-material-test--face-plist (theme face)
+  "Return the attributes of FACE as THEME sets them."
+  (let ((setting (seq-find (lambda (s)
+                             (and (eq (car s) 'theme-face)
+                                  (eq (nth 1 s) face)))
+                           (get theme 'theme-settings))))
+    (cadr (car (nth 3 setting)))))
+
+(ert-deftest gruvbox-material-test-markdown-ts-faces-copy-markdown ()
+  "Each `markdown-ts-mode' face has the attributes of its `markdown-mode' face."
+  (gruvbox-material-test--with-clean-themes
+    (pcase-dolist (`(,theme ,_ ,_) gruvbox-material-test--themes)
+      (load-theme theme t)
+      (pcase-dolist (`(,face . ,source) gruvbox-material-test--markdown-ts-faces)
+        (let ((expected (gruvbox-material-test--face-plist theme source)))
+          (should expected)
+          (should (equal (list face (gruvbox-material-test--face-plist theme face))
+                         (list face expected))))))))
+
 (provide 'gruvbox-material-test)
 
 ;;; gruvbox-material-test.el ends here

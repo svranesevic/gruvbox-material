@@ -1267,6 +1267,32 @@ Use the palette for BACKGROUND (`dark' or `light') and CONTRAST
      `(markdown-metadata-value-face      ((,class (:foreground ,fg1))))
      `(markdown-highlighting-face        ((,class (:background ,bg-visual-yellow))))
 
+     ;; ── Markdown (markdown-ts-mode) ──────────────────────────────────────────
+     ;; Each face has the attributes of the markdown-mode face for the same
+     ;; markup.  The faces do not inherit, because markdown-mode can be absent.
+     `(markdown-ts-heading-1             ((,class (:foreground ,red :weight bold))))
+     `(markdown-ts-heading-2             ((,class (:foreground ,orange :weight bold))))
+     `(markdown-ts-heading-3             ((,class (:foreground ,yellow :weight bold))))
+     `(markdown-ts-heading-4             ((,class (:foreground ,green :weight bold))))
+     `(markdown-ts-heading-5             ((,class (:foreground ,blue :weight bold))))
+     `(markdown-ts-heading-6             ((,class (:foreground ,purple :weight bold))))
+     `(markdown-ts-emphasis              ((,class (:slant italic))))
+     `(markdown-ts-bold                  ((,class (:weight bold))))
+     `(markdown-ts-strikethrough         ((,class (:foreground ,grey1 :strike-through t))))
+     `(markdown-ts-block-quote           ((,class (:foreground ,grey1 :slant italic))))
+     `(markdown-ts-link                  ((,class (:foreground ,blue :underline t))))
+     `(markdown-ts-link-destination      ((,class (:foreground ,aqua :underline t))))
+     `(markdown-ts-code-span             ((,class (:foreground ,green))))
+     `(markdown-ts-code-block            ((,class (:foreground ,aqua))))
+     `(markdown-ts-indented-code-block   ((,class (:foreground ,aqua))))
+     `(markdown-ts-html-tag              ((,class (:foreground ,orange))))
+     `(markdown-ts-html-block            ((,class (:foreground ,orange))))
+     `(markdown-ts-thematic-break        ((,class (:foreground ,grey0))))
+     `(markdown-ts-table                 ((,class (:foreground ,blue))))
+     `(markdown-ts-language-keyword      ((,class (:foreground ,grey0))))
+     `(markdown-ts-list-marker           ((,class (:foreground ,yellow :weight bold))))
+     `(markdown-ts-latex                 ((,class (:foreground ,purple))))
+
      ;; ── Shell / Terminal ─────────────────────────────────────────────────────
      `(comint-highlight-input            ((,class (:foreground ,fg0 :weight bold))))
      `(comint-highlight-prompt           ((,class (:foreground ,green :weight bold))))
