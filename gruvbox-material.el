@@ -554,6 +554,27 @@ Use the palette for BACKGROUND (`dark' or `light') and CONTRAST
      `(font-lock-property-use-face       ((,class (:foreground ,blue))))
      `(font-lock-reference-face          ((,class (:foreground ,aqua))))
 
+     ;; ── Scala (scala-mode) ───────────────────────────────────────────────────
+     ;; Each face inherits the face that scala-ts-mode uses for the same code.
+     `(scala-font-lock:private-face      ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:protected-face    ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:override-face     ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:sealed-face       ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:abstract-face     ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:final-face        ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:implicit-face     ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:lazy-face         ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:var-keyword-face  ((,class (:inherit font-lock-keyword-face))))
+     `(scala-font-lock:var-face          ((,class (:inherit font-lock-variable-name-face))))
+
+     ;; ── Rust (rust-mode) ─────────────────────────────────────────────────────
+     ;; Each face inherits the face that rust-ts-mode uses for the same code.
+     `(rust-unsafe                       ((,class (:inherit font-lock-keyword-face))))
+     `(rust-question-mark                ((,class (:inherit font-lock-operator-face))))
+     `(rust-ampersand-face               ((,class (:inherit font-lock-operator-face))))
+     `(rust-builtin-formatting-macro     ((,class (:inherit font-lock-builtin-face))))
+     `(rust-string-interpolation         ((,class (:inherit font-lock-string-face))))
+
      ;; ── treesit-fold ─────────────────────────────────────────────────────────
      `(treesit-fold-replacement-face     ((,class (:foreground ,grey1 :background ,bg3))))
 
@@ -1245,6 +1266,32 @@ Use the palette for BACKGROUND (`dark' or `light') and CONTRAST
      `(markdown-metadata-key-face        ((,class (:foreground ,grey1))))
      `(markdown-metadata-value-face      ((,class (:foreground ,fg1))))
      `(markdown-highlighting-face        ((,class (:background ,bg-visual-yellow))))
+
+     ;; ── Markdown (markdown-ts-mode) ──────────────────────────────────────────
+     ;; Each face has the attributes of the markdown-mode face for the same
+     ;; markup.  The faces do not inherit, because markdown-mode can be absent.
+     `(markdown-ts-heading-1             ((,class (:foreground ,red :weight bold))))
+     `(markdown-ts-heading-2             ((,class (:foreground ,orange :weight bold))))
+     `(markdown-ts-heading-3             ((,class (:foreground ,yellow :weight bold))))
+     `(markdown-ts-heading-4             ((,class (:foreground ,green :weight bold))))
+     `(markdown-ts-heading-5             ((,class (:foreground ,blue :weight bold))))
+     `(markdown-ts-heading-6             ((,class (:foreground ,purple :weight bold))))
+     `(markdown-ts-emphasis              ((,class (:slant italic))))
+     `(markdown-ts-bold                  ((,class (:weight bold))))
+     `(markdown-ts-strikethrough         ((,class (:foreground ,grey1 :strike-through t))))
+     `(markdown-ts-block-quote           ((,class (:foreground ,grey1 :slant italic))))
+     `(markdown-ts-link                  ((,class (:foreground ,blue :underline t))))
+     `(markdown-ts-link-destination      ((,class (:foreground ,aqua :underline t))))
+     `(markdown-ts-code-span             ((,class (:foreground ,green))))
+     `(markdown-ts-code-block            ((,class (:foreground ,aqua))))
+     `(markdown-ts-indented-code-block   ((,class (:foreground ,aqua))))
+     `(markdown-ts-html-tag              ((,class (:foreground ,orange))))
+     `(markdown-ts-html-block            ((,class (:foreground ,orange))))
+     `(markdown-ts-thematic-break        ((,class (:foreground ,grey0))))
+     `(markdown-ts-table                 ((,class (:foreground ,blue))))
+     `(markdown-ts-language-keyword      ((,class (:foreground ,grey0))))
+     `(markdown-ts-list-marker           ((,class (:foreground ,yellow :weight bold))))
+     `(markdown-ts-latex                 ((,class (:foreground ,purple))))
 
      ;; ── Shell / Terminal ─────────────────────────────────────────────────────
      `(comint-highlight-input            ((,class (:foreground ,fg0 :weight bold))))

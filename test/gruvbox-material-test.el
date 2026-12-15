@@ -149,6 +149,80 @@
             (should (eq (car custom-enabled-themes) 'gruvbox-material-dark-medium)))
         (customize-set-variable 'gruvbox-material-saturation old)))))
 
+(defconst gruvbox-material-test--inherited-faces
+  '((scala-font-lock:private-face      . font-lock-keyword-face)
+    (scala-font-lock:protected-face    . font-lock-keyword-face)
+    (scala-font-lock:override-face     . font-lock-keyword-face)
+    (scala-font-lock:sealed-face       . font-lock-keyword-face)
+    (scala-font-lock:abstract-face     . font-lock-keyword-face)
+    (scala-font-lock:final-face        . font-lock-keyword-face)
+    (scala-font-lock:implicit-face     . font-lock-keyword-face)
+    (scala-font-lock:lazy-face         . font-lock-keyword-face)
+    (scala-font-lock:var-keyword-face  . font-lock-keyword-face)
+    (scala-font-lock:var-face          . font-lock-variable-name-face)
+    (rust-unsafe                       . font-lock-keyword-face)
+    (rust-question-mark                . font-lock-operator-face)
+    (rust-ampersand-face               . font-lock-operator-face)
+    (rust-builtin-formatting-macro     . font-lock-builtin-face)
+    (rust-string-interpolation         . font-lock-string-face))
+  "Each face of a non-tree-sitter mode with the face that it inherits.
+The inherited face is the face that the tree-sitter mode uses for
+the same code.")
+
+(ert-deftest gruvbox-material-test-non-ts-faces-inherit ()
+  "Each face of a non-tree-sitter mode inherits the tree-sitter face."
+  (gruvbox-material-test--with-clean-themes
+    (pcase-dolist (`(,theme ,_ ,_) gruvbox-material-test--themes)
+      (load-theme theme t)
+      (pcase-dolist (`(,face . ,parent) gruvbox-material-test--inherited-faces)
+        (should (equal (list face (gruvbox-material-test--face-attr
+                                   theme face :inherit))
+                       (list face parent)))))))
+
+(defconst gruvbox-material-test--markdown-ts-faces
+  '((markdown-ts-heading-1           . markdown-header-face-1)
+    (markdown-ts-heading-2           . markdown-header-face-2)
+    (markdown-ts-heading-3           . markdown-header-face-3)
+    (markdown-ts-heading-4           . markdown-header-face-4)
+    (markdown-ts-heading-5           . markdown-header-face-5)
+    (markdown-ts-heading-6           . markdown-header-face-6)
+    (markdown-ts-emphasis            . markdown-italic-face)
+    (markdown-ts-bold                . markdown-bold-face)
+    (markdown-ts-strikethrough       . markdown-strike-through-face)
+    (markdown-ts-block-quote         . markdown-blockquote-face)
+    (markdown-ts-link                . markdown-link-face)
+    (markdown-ts-link-destination    . markdown-url-face)
+    (markdown-ts-code-span           . markdown-inline-code-face)
+    (markdown-ts-code-block          . markdown-pre-face)
+    (markdown-ts-indented-code-block . markdown-pre-face)
+    (markdown-ts-html-tag            . markdown-html-tag-name-face)
+    (markdown-ts-html-block          . markdown-html-tag-name-face)
+    (markdown-ts-thematic-break      . markdown-hr-face)
+    (markdown-ts-table               . markdown-table-face)
+    (markdown-ts-language-keyword    . markdown-language-keyword-face)
+    (markdown-ts-list-marker         . markdown-list-face)
+    (markdown-ts-latex               . markdown-math-face))
+  "Each `markdown-ts-mode' face with the `markdown-mode' face that it copies.")
+
+(defun gruvbox-material-test--face-plist (theme face)
+  "Return the attributes of FACE as THEME sets them."
+  (let ((setting (seq-find (lambda (s)
+                             (and (eq (car s) 'theme-face)
+                                  (eq (nth 1 s) face)))
+                           (get theme 'theme-settings))))
+    (cadr (car (nth 3 setting)))))
+
+(ert-deftest gruvbox-material-test-markdown-ts-faces-copy-markdown ()
+  "Each `markdown-ts-mode' face has the attributes of its `markdown-mode' face."
+  (gruvbox-material-test--with-clean-themes
+    (pcase-dolist (`(,theme ,_ ,_) gruvbox-material-test--themes)
+      (load-theme theme t)
+      (pcase-dolist (`(,face . ,source) gruvbox-material-test--markdown-ts-faces)
+        (let ((expected (gruvbox-material-test--face-plist theme source)))
+          (should expected)
+          (should (equal (list face (gruvbox-material-test--face-plist theme face))
+                         (list face expected))))))))
+
 (provide 'gruvbox-material-test)
 
 ;;; gruvbox-material-test.el ends here

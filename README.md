@@ -95,6 +95,7 @@ The themes set faces for these built-in features:
 - Completions, completion preview
 - Dired, ibuffer, Info, Help
 - Org, Org Agenda
+- Markdown tree-sitter mode (`markdown-ts-mode`)
 - Eshell, comint, ANSI colors
 - Calendar, Message, Gnus, EWW and shr
 - Package menu, Customize and widgets
@@ -105,9 +106,27 @@ avy, cider, company, consult, corfu, diff-hl, diredfl, doom-modeline,
 eldoc-box, elfeed, embark, flycheck, flycheck-inline, flycheck-posframe, forge,
 git-gutter, git-gutter-fringe, git-timemachine, helpful, hl-todo, hydra, ivy,
 lsp-mode, lsp-ui, magit, marginalia, markdown-mode, neotree, notmuch,
-orderless, org-roam, paren-face, posframe, pulsar, rainbow-delimiters, slime,
-sly, transient, treemacs, treesit-fold, vertico, vertico-posframe, vterm,
-which-key, which-key-posframe.
+orderless, org-roam, paren-face, posframe, pulsar, rainbow-delimiters,
+rust-mode, scala-mode, slime, sly, transient, treemacs, treesit-fold, vertico,
+vertico-posframe, vterm, which-key, which-key-posframe.
+
+### Tree-sitter modes and older modes
+
+Some languages have a tree-sitter major mode and an older major mode. For these
+languages, the two modes show the same code in the same colors:
+
+- Scala: `scala-mode` uses the colors of `scala-ts-mode`.
+- Rust: `rust-mode` uses the colors of `rust-ts-mode`. This applies also to
+  `rustic`, because it uses `rust-mode`.
+- Markdown: `markdown-ts-mode` uses the colors of `markdown-mode`. You do not
+  have to install `markdown-mode` for this.
+
+A theme can only change colors. It cannot highlight code that a major mode does
+not mark. For example, `scala-mode` does not mark function calls, operators and
+field access, but `scala-ts-mode` does. Thus these items have the default color
+in `scala-mode`. Also, `scala-mode` gives each capitalized identifier, for
+example a type or an object, the same face as numbers and `true`. Thus a theme
+cannot show these identifiers in the type color in `scala-mode`.
 
 ## Development
 
